@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Greek salad",
+    "description": "A refreshing mix of cucumbers, tomatoes, olives, and feta for a classic Mediterranean bite.",
+    "price": 12,
+    "category": "Salad",
+    "image": "1753522174727food_1.png"
+  },
+  {
+    "name": "Veg salad",
+    "description": "Crisp vegetables tossed with light seasoning—simple, fresh, and nutritious.",
+    "price": 18,
+    "category": "Salad",
+    "image": "1753533038361food_2.png"
+  },
+  {
+    "name": "Clover Salad",
+    "description": "A colorful, crunchy medley of greens, sprouts, and seeds with a zesty vinaigrette.",
+    "price": 16,
+    "category": "Salad",
+    "image": "1753600586483food_3.png"
+  },
+  {
+    "name": "Chicken Salad",
+    "description": "Tender grilled chicken mixed with garden vegetables and a creamy dressing.",
+    "price": 24,
+    "category": "Salad",
+    "image": "1753600661837food_4.png"
+  },
+  {
+    "name": "Lasagna Rolls",
+    "description": "Rolled lasagna filled with cheese and herbs, baked to golden perfection for a comforting meal.",
+    "price": 14,
+    "category": "Rolls",
+    "image": "1753600693415food_5.png"
+  },
+  {
+    "name": "Peri Peri Rolls",
+    "description": "Spicy peri peri flavored rolls that bring a bold and tangy kick.",
+    "price": 12,
+    "category": "Rolls",
+    "image": "1753600855558food_6.png"
+  },
+  {
+    "name": "Chicken Rolls",
+    "description": "Succulent chicken wrapped in soft flatbread with savory sauces.",
+    "price": 20,
+    "category": "Rolls",
+    "image": "1753600975804food_7.png"
+  },
+  {
+    "name": "Veg Rolls",
+    "description": "A hearty roll packed with spiced vegetables and crunchy textures.",
+    "price": 15,
+    "category": "Rolls",
+    "image": "1753600906861food_8.png"
+  },
+  {
+    "name": "Ripple Ice Cream",
+    "description": "Velvety vanilla ice cream swirled with fruity ripples and rich cream.",
+    "price": 14,
+    "category": "Deserts",
+    "image": "1753601015460food_9.png"
+  },
+  {
+    "name": "Fruit Ice Cream",
+    "description": "A delightful frozen treat blended with real fruit chunks.",
+    "price": 22,
+    "category": "Deserts",
+    "image": "1753601041582food_10.png"
+  },
+  {
+    "name": "Jar Ice Cream",
+    "description": "Creamy layers of ice cream served in a handy jar—fun and indulgent.",
+    "price": 10,
+    "category": "Deserts",
+    "image": "1753601068860food_11.png"
+  },
+  {
+    "name": "Vanilla Ice Cream",
+    "description": "Classic vanilla ice cream that’s smooth, rich, and timeless.",
+    "price": 12,
+    "category": "Deserts",
+    "image": "1753601094523food_12.png"
+  },
+  {
+    "name": "Chicken Sandwich",
+    "description": "Grilled chicken breast layered in a toasted bun with crisp lettuce.",
+    "price": 12,
+    "category": "Sandwich",
+    "image": "1753601140597food_13.png"
+  },
+  {
+    "name": "Vegan Sandwich",
+    "description": "A plant-powered sandwich filled with hummus, veggies, and love.",
+    "price": 18,
+    "category": "Sandwich",
+    "image": "1753601163797food_14.png"
+  },
+  {
+    "name": "Grilled Sandwich",
+    "description": "Golden grilled sandwich stuffed with gooey cheese and herbs.",
+    "price": 16,
+    "category": "Sandwich",
+    "image": "1753601189782food_15.png"
+  },
+  {
+    "name": "Bread Sandwich",
+    "description": "A simple and hearty sandwich that’s big on flavor and crunch.",
+    "price": 24,
+    "category": "Sandwich",
+    "image": "1753601213726food_16.png"
+  },
+  {
+    "name": "Cup Cake",
+    "description": "Soft, moist cupcake with fluffy frosting and sweet surprises.",
+    "price": 14,
+    "category": "Cake",
+    "image": "1753601247481food_17.png"
+  },
+  {
+    "name": "Vegan Cake",
+    "description": "Dairy-free delight with layers of flavor and healthy indulgence.",
+    "price": 12,
+    "category": "Cake",
+    "image": "1753601272350food_18.png"
+  },
+  {
+    "name": "Butterscotch Cake",
+    "description": "Buttery and sweet with rich butterscotch glaze and cream.",
+    "price": 20,
+    "category": "Cake",
+    "image": "1753601296251food_19.png"
+  },
+  {
+    "name": "Sliced Cake",
+    "description": "Neatly sliced sponge cake perfect for tea-time snacking.",
+    "price": 15,
+    "category": "Cake",
+    "image": "1753601417856food_20.png"
+  },
+  {
+    "name": "Garlic Mushroom",
+    "description": "Sautéed mushrooms in a garlicky glaze—savory and aromatic.",
+    "price": 14,
+    "category": "Pure Veg",
+    "image": "1753601453535food_21.png"
+  },
+  {
+    "name": "Fried Cauliflower",
+    "description": "Crispy cauliflower florets tossed in flavorful seasoning.",
+    "price": 22,
+    "category": "Pure Veg",
+    "image": "1753601479043food_22.png"
+  },
+  {
+    "name": "Mix Veg Pulao",
+    "description": "Aromatic rice dish cooked with colorful seasonal vegetables.",
+    "price": 10,
+    "category": "Pure Veg",
+    "image": "1753601507856food_23.png"
+  },
+  {
+    "name": "Rice Zucchini",
+    "description": "Fragrant rice combined with tender zucchini and herbs.",
+    "price": 12,
+    "category": "Pure Veg",
+    "image": "1753601537100food_24.png"
+  },
+  {
+    "name": "Cheese Pasta",
+    "description": "Creamy cheese pasta that melts in your mouth with each bite.",
+    "price": 12,
+    "category": "Pasta",
+    "image": "1753601587758food_25.png"
+  },
+  {
+    "name": "Tomato Pasta",
+    "description": "Pasta tossed in rich tomato sauce and Italian spices.",
+    "price": 18,
+    "category": "Pasta",
+    "image": "1753601614509food_26.png"
+  },
+  {
+    "name": "Creamy Pasta",
+    "description": "Pasta in a silky cream sauce for the ultimate comfort meal.",
+    "price": 16,
+    "category": "Pasta",
+    "image": "1753601638670food_27.png"
+  },
+  {
+    "name": "Chicken Pasta",
+    "description": "Hearty pasta mixed with seasoned chicken and savory flavors.",
+    "price": 24,
+    "category": "Pasta",
+    "image": "1753601666535food_28.png"
+  },
+  {
+    "name": "Buttter Noodles",
+    "description": "Noodles sautéed in butter and spices for a rich, smooth taste.",
+    "price": 14,
+    "category": "Noodles",
+    "image": "1753601704902food_29.png"
+  },
+  {
+    "name": "Veg Noodles",
+    "description": "Stir-fried noodles packed with colorful vegetables and crunch.",
+    "price": 12,
+    "category": "Noodles",
+    "image": "1753601739545food_30.png"
+  },
+  {
+    "name": "Somen Noodles",
+    "description": "Light Japanese noodles served chilled with savory sauce.",
+    "price": 20,
+    "category": "Noodles",
+    "image": "1753601770059food_31.png"
+  },
+  {
+    "name": "Cooked Noodles",
+    "description": "Classic boiled noodles with light seasoning and herbs.",
+    "price": 15,
+    "category": "Noodles",
+    "image": "1753601796453food_32.png"
+  }
+]

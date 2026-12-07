@@ -4,6 +4,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import { fileURLToPath } from "node:url";
 import { connectDB } from "./config/db.js";
+import { seedBundledMenu } from "./config/seedBundledMenu.js";
 import { getFoodImage } from "./controllers/foodController.js";
 import { handleStripeWebhook } from "./controllers/orderController.js";
 import foodRouter from "./routes/foodRoute.js";
@@ -42,10 +43,11 @@ app.get("/healthz", async (_req, res) => {
 
 try {
   await connectDB();
+  if (process.env.SEED_BUNDLED_MENU === "true") await seedBundledMenu();
   app.listen(port, "0.0.0.0", () => {
     console.log(`Server Started on port: ${port}`);
   });
 } catch (error) {
-  console.error("MongoDB connection failed:", error.name, error.code ?? "");
+  console.error("Database startup failed:", error.name, error.code ?? "");
   process.exit(1);
 }
