@@ -1,23 +1,24 @@
 import express from "express";
 import { addFood, listFood, removeFood } from "../controllers/foodController.js";
 import multer from "multer";
-import authMiddleware from "../middleware/auth.js";
+import { verifyAdmin } from "../middleware/auth.js";
 
 const foodRouter = express.Router();
 
-// Image Storage Engine
+const uploadImage = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 4 },
+}).single("image");
 
-const storage= multer.diskStorage({
-    destination:"uploads",
-    filename:(req,file,cb)=>{
-        return cb(null,`${Date.now()}${file.originalname}`)
+foodRouter.post("/add", verifyAdmin, (req, res, next) => {
+  uploadImage(req, res, (error) => {
+    if (error) {
+      return res.json({ success: false, message: "Upload one image up to 5 MB." });
     }
-})
-
-const upload= multer({storage:storage})
-
-foodRouter.post("/add",upload.single("image"),authMiddleware,addFood);
-foodRouter.get("/list",listFood);
-foodRouter.post("/remove",authMiddleware,removeFood);
+    next();
+  });
+}, addFood);
+foodRouter.get("/list", listFood);
+foodRouter.post("/remove", verifyAdmin, removeFood);
 
 export default foodRouter;

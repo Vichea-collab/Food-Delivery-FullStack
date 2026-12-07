@@ -1,22 +1,26 @@
-import { MongoClient } from "mongodb";
-const uri = "mongodb+srv://Vichea:099505752@cluster0.gknlelz.mongodb.net/QuickEats";
-const client = new MongoClient(uri);
+import "dotenv/config";
+import bcrypt from "bcrypt";
+import mongoose from "mongoose";
+import { connectDB } from "./config/db.js";
+import userModel from "./models/userModel.js";
 
-const admin = {
-  email: "admin@gmail.com",
-  password: "$2b$10$7.JkHiPaUSAUow60czPip.FHhCpdEgcAbihJdJmDaeugr/XI8vbl2",
-  role: "admin"
-};
-
-async function run() {
-  try {
-    await client.connect();
-    const db = client.db("QuickEats");
-    const users = db.collection("users");
-    await users.insertOne(admin);
-    console.log("Admin user inserted!");
-  } finally {
-    await client.close();
-  }
+const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) {
+  throw new Error("Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters.");
 }
-run().catch(console.dir);
+
+try {
+  await connectDB();
+  if (await userModel.exists({ email: ADMIN_EMAIL })) {
+    throw new Error("A user with ADMIN_EMAIL already exists.");
+  }
+  await userModel.create({
+    name: "Admin",
+    email: ADMIN_EMAIL,
+    password: await bcrypt.hash(ADMIN_PASSWORD, Number(process.env.SALT || 10)),
+    role: "admin",
+  });
+  console.log("Admin user created.");
+} finally {
+  await mongoose.disconnect();
+}

@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useContext } from "react";
 import Navbar from "./components/Navbar/Navbar";
 import Sidebar from "./components/Sidebar/Sidebar";
 import { Route, Routes } from "react-router-dom";
+import { StoreContext } from "./context/StoreContext";
 import Add from "./pages/Add/Add";
 import List from "./pages/List/List";
 import Orders from "./pages/Orders/Orders";
@@ -11,7 +12,7 @@ import Login from "./components/Login/Login";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import User from "./pages/User/User";
 const App = () => {
-  const url = "https://food-delivery-backend-x3jz.onrender.com"; 
+  const { url } = useContext(StoreContext);
   return (
     <div>
       <ToastContainer />

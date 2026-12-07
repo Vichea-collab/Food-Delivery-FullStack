@@ -89,50 +89,29 @@ cd ../frontend
 npm install
 ```
 
-### 3. Set Environment Variables
+### 3. Set environment variables
 
-Create a `.env` file inside the `backend/` folder:
+Copy `backend/.env.example` to `backend/.env` and set a database URI, JWT secret, and Stripe test key. Set `FRONTEND_URL` to the storefront URL for Stripe redirects. Both Vite apps use `http://localhost:4000` in development. Set `VITE_API_URL` in either app to use a different backend.
 
-```env
-JWT_SECRET=YOUR_SECRET_TEXT
-SALT=YOUR_SALT_VALUE
-MONGO_URL=YOUR_DATABASE_URL
-STRIPE_SECRET_KEY=YOUR_STRIPE_KEY
-```
+## Run the application
 
-### 4. Update URLs in the Following Files:
+Run `npm start` in `backend` and `npm run dev` in each of `frontend` and `admin`.
 
-| File Path                               | Line to Edit                            |
-|----------------------------------------|------------------------------------------|
-| `admin/src/App.jsx`                    | `const url = YOUR_BACKEND_URL`          |
-| `frontend/src/context/StoreContext.js` | `const url = YOUR_BACKEND_URL`          |
-| `backend/controllers/orderController.js` | `const frontend_url = YOUR_FRONTEND_URL` |
+## Deploy to Render
 
----
+The three existing Render services deploy from the `main` branch of this repository.
 
-## ▶️ Run the Application
+| Service | Root directory | Build command | Start command or publish directory |
+| --- | --- | --- | --- |
+| Backend web service | `backend` | `npm ci` | `npm start` |
+| Storefront static site | `frontend` | `npm ci --include=dev && npm run build` | `dist` |
+| Admin static site | `admin` | `npm ci --include=dev && npm run build` | `dist` |
 
-```bash
-# Backend
-cd backend
-npm start   # or nodemon server.js
-
-# Admin Panel
-cd ../admin
-npm start
-
-# Frontend
-cd ../frontend
-npm start
-```
-
----
-
-## 🚀 Deployment
-
-- 🌍 Hosted on **Render**
-- 🖥 Frontend and Admin built with **Vite**
-- ☁️ Backend connected to **MongoDB Atlas**
+- Set the backend health check path to `/healthz`. It returns HTTP 200 after MongoDB responds to a ping.
+- Store `MONGO_URL`, `JWT_SECRET`, `SALT`, and `STRIPE_SECRET_KEY` in the backend service's Environment settings. Set `FRONTEND_URL` to `https://food-delivery-frontend-onfe.onrender.com`. Render supplies `PORT`.
+- Add a rewrite from `/*` to `/index.html` on both static sites. To override their API hostname, set `VITE_API_URL` and rebuild both sites.
+- Configure the Stripe webhook at `https://food-delivery-backend-x3jz.onrender.com/api/order/stripe-webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set `STRIPE_WEBHOOK_SECRET` in Render so payments are recorded even when a customer leaves before the return page loads.
+- Verify the release with `/healthz`, `/api/food/list`, the storefront `/verify` route, and the admin `/dashboard` route. Use Stripe test mode to check a complete checkout.
 
 ---
 

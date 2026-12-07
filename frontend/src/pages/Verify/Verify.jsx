@@ -7,36 +7,35 @@ import './Verify.css';
 
 const Verify = () => {
   const [searchParams] = useSearchParams();
-  const success = searchParams.get("success");
-  const orderId = searchParams.get("orderId");
-  const { url } = useContext(StoreContext); // ✅ won't fail unless StoreContext is null
+  const sessionId = searchParams.get("session_id");
+  const { url } = useContext(StoreContext);
   const navigate = useNavigate();
 
-  const verifyPayment = async () => {
-    try {
-      const response = await axios.post(`${url}/api/order/verify`, {
-        success,
-        orderId,
-      });
-      console.log("Verify API response:", response.data);
-      if (response.data.success) {
-        toast.success("Order Placed Successfully");
-        navigate("/myorders");
-      } else {
-        toast.error("Something went wrong");
-        navigate("/");
-      }
-    } catch (err) {
-      console.error("Verification error:", err);
-      toast.error("Error verifying order");
-      navigate("/");
-    }
-  };
-
   useEffect(() => {
-    console.log("🔍 Verifying:", { success, orderId });
+    const controller = new AbortController();
+    const verifyPayment = async () => {
+      if (!sessionId) {
+        navigate("/cart", { replace: true });
+        return;
+      }
+      try {
+        const { data } = await axios.post(`${url}/api/order/verify`, { sessionId }, {
+          signal: controller.signal,
+        });
+        if (data.success) {
+          toast.success("Payment verified");
+        } else {
+          toast.info(data.message);
+        }
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        toast.error("Unable to verify payment.");
+      }
+      navigate("/myorders", { replace: true });
+    };
     verifyPayment();
-  }, []);
+    return () => controller.abort();
+  }, [navigate, sessionId, url]);
 
   return (
     <div className='verify'>

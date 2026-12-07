@@ -1,33 +1,42 @@
 import foodModel from "../models/foodModel.js";
-import userModel from "../models/userModel.js";
-import fs from "fs";
+import { randomUUID } from "node:crypto";
 
-// add food items
+const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 
 const addFood = async (req, res) => {
-  let image_filename = `${req.file.filename}`;
-  const food = new foodModel({
-    name: req.body.name,
-    description: req.body.description,
-    price: req.body.price,
-    category: req.body.category,
-    image: image_filename,
-  });
+  if (!req.file?.size || !imageTypes.has(req.file.mimetype)) {
+    return res.json({ success: false, message: "Choose a JPEG, PNG, WebP, GIF, or AVIF image." });
+  }
   try {
-    let userData = await userModel.findById(req.body.userId);
-    if (userData && userData.role === "admin") {
-      await food.save();
-      res.json({ success: true, message: "Food Added" });
-    } else {
-      res.json({ success: false, message: "You are not admin" });
-    }
+    await foodModel.create({
+      name: req.body.name,
+      description: req.body.description,
+      price: req.body.price,
+      category: req.body.category,
+      image: randomUUID(),
+      imageData: req.file.buffer,
+      imageType: req.file.mimetype,
+    });
+    res.json({ success: true, message: "Food Added" });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: "Error" });
   }
 };
 
-// all foods
+export const getFoodImage = async (req, res, next) => {
+  try {
+    const food = await foodModel.findOne({ image: req.params.name }).select("+imageData +imageType");
+    if (!food?.imageData) {
+      return res.sendStatus(404);
+    }
+    res.set("X-Content-Type-Options", "nosniff");
+    res.type(food.imageType).send(food.imageData);
+  } catch (error) {
+    next(error);
+  }
+};
+
 const listFood = async (req, res) => {
   try {
     const foods = await foodModel.find({});
@@ -38,18 +47,12 @@ const listFood = async (req, res) => {
   }
 };
 
-// remove food item
 const removeFood = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
-    if (userData && userData.role === "admin") {
-      const food = await foodModel.findById(req.body.id);
-      fs.unlink(`uploads/${food.image}`, () => {});
-      await foodModel.findByIdAndDelete(req.body.id);
-      res.json({ success: true, message: "Food Removed" });
-    } else {
-      res.json({ success: false, message: "You are not admin" });
-    }
+    const food = await foodModel.findByIdAndDelete(req.body.id);
+    res.json(food
+      ? { success: true, message: "Food Removed" }
+      : { success: false, message: "Food not found" });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: "Error" });

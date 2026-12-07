@@ -7,7 +7,8 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
-  const url = "https://food-delivery-backend-x3jz.onrender.com";
+  const defaultApiUrl = import.meta.env.DEV ? "http://localhost:4000" : "https://food-delivery-backend-x3jz.onrender.com";
+  const url = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, "");
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]); // Start with empty
 
@@ -75,13 +76,7 @@ const StoreContextProvider = (props) => {
       try {
         const res = await axios.get(url + "/api/food/list");
         if (res.data.success && res.data.data.length > 0) {
-          // Combine backend and static foods (avoid duplicates by _id)
-          const backendIds = new Set(res.data.data.map(item => item._id));
-          const combined = [
-            ...res.data.data,
-            ...local_food_list.filter(item => !backendIds.has(item._id))
-          ];
-          setFoodList(combined);
+          setFoodList(res.data.data);
         } else {
           setFoodList(local_food_list);
         }

@@ -15,9 +15,9 @@ const PlaceOrder = () => {
     lastName: "",
     email: "",
     street: "",
-    home: "",
-    sangkat: "",
-    province: "",
+    city: "",
+    state: "",
+    zipcode: "",
     country: "",
     phone: "",
   });
@@ -44,12 +44,15 @@ const PlaceOrder = () => {
       amount: getTotalCartAmount() + 2,
     };
     
-    let response= await axios.post(url+"/api/order/place",orderData,{headers:{token}});
-    if(response.data.success){
-      const {session_url}=response.data;
-      window.location.replace(session_url);
-    }else{
-      toast.error("Errors!")
+    try {
+      const { data } = await axios.post(url + "/api/order/place", orderData, { headers: { token } });
+      if (data.success) {
+        window.location.replace(data.session_url);
+      } else {
+        toast.error(data.message || "Unable to start checkout.");
+      }
+    } catch {
+      toast.error("Unable to reach checkout. Please try again.");
     }
   };
 
@@ -104,29 +107,29 @@ const PlaceOrder = () => {
         <div className="multi-fields">
           <input
             required
-            name="home"
-            value={data.home}
+            name="city"
+            value={data.city}
             onChange={onChangeHandler}
             type="text"
-            placeholder="Home"
+            placeholder="City"
           />
           <input
             required
-            name="sangkat"
-            value={data.sangkat}
+            name="state"
+            value={data.state}
             onChange={onChangeHandler}
             type="text"
-            placeholder="Sangkat"
+            placeholder="State"
           />
         </div>
         <div className="multi-fields">
           <input
             required
-            name="province"
-            value={data.province}
+            name="zipcode"
+            value={data.zipcode}
             onChange={onChangeHandler}
             type="text"
-            placeholder="Province"
+            placeholder="Zip Code"
           />
           <input
             required

@@ -5,6 +5,8 @@ const foodSchema = new mongoose.Schema({
   description: { type: String, required: true },
   price: { type: Number, required: true },
   image: { type: String, required: true },
+  imageData: { type: Buffer, select: false },
+  imageType: { type: String, select: false },
   category: { type: String, required: true },
 });
 

@@ -15,5 +15,3 @@ export const assets ={
     parcel_icon,
     user_icon
 }
-
-export const url = 'https://food-delivery-backend-x3jz.onrender.com';
