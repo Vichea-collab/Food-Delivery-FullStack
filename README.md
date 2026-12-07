@@ -111,6 +111,7 @@ The three existing Render services deploy from the `main` branch of this reposit
 - Store `MONGO_URL`, `JWT_SECRET`, `SALT`, and `STRIPE_SECRET_KEY` in the backend service's Environment settings. Set `FRONTEND_URL` to `https://food-delivery-frontend-onfe.onrender.com`. Render supplies `PORT`.
 - Add a rewrite from `/*` to `/index.html` on both static sites. To override their API hostname, set `VITE_API_URL` and rebuild both sites.
 - Set `SEED_BUNDLED_MENU=true` on the first deploy against a new demo database to load the 32 bundled dishes. The seed records completion so restarts preserve admin changes.
+- To set up the initial admin, provide `ADMIN_EMAIL` and a fresh `ADMIN_PASSWORD` with at least 12 characters. After the backend reports that the admin is ready, remove `ADMIN_PASSWORD` from Render. The startup task runs once per database.
 - Configure the Stripe webhook at `https://food-delivery-backend-x3jz.onrender.com/api/order/stripe-webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set `STRIPE_WEBHOOK_SECRET` in Render so payments are recorded even when a customer leaves before the return page loads.
 - Verify the release with `/healthz`, `/api/food/list`, the storefront `/verify` route, and the admin `/dashboard` route. Use Stripe test mode to check a complete checkout.
 
